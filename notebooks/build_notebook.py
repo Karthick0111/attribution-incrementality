@@ -204,6 +204,8 @@ plt.tight_layout(); plt.show()"""),
 ]
 
 nb = nbf.v4.new_notebook(cells=cells, metadata={
+    # nbconvert uses this as the HTML <title> (browser tab and link previews).
+    "title": "Attribution and Incrementality: Google Merchandise Store",
     "kernelspec": {"name": "python3", "display_name": "Python 3", "language": "python"},
     "language_info": {"name": "python"},
 })
