@@ -1,0 +1,15 @@
+,value
+pre_days,18.0
+post_days,4.0
+pre_orders_per_day,32.44444444444444
+post_orders_per_day,54.5
+orders_change_per_day,22.055555555555557
+orders_change_lo,-4.3971834472122175
+orders_change_hi,48.50829455832333
+pre_paid_sessions_per_day,88.61111111111111
+post_paid_sessions_per_day,2.25
+organic_change_per_day,476.41666666666674
+paid_change_per_day,-86.36111111111111
+paid_attributed_orders_per_day,0.5555555555555556
+expected_loss_if_fully_incremental,-0.5555555555555556
+ci_halfwidth_over_expected_loss,47.61493020498199

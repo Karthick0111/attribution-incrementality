@@ -1,0 +1,17 @@
+,value
+att,-0.002698493302420681
+att_lo,-0.006298967370410024
+att_hi,0.0009019807655686616
+se,0.001837010306306311
+treated_matched,7608.0
+treated_total,7630.0
+naive_diff,-0.0018410381735612796
+incremental_orders,-20.53013704481654
+incremental_lo,-47.92254375407946
+incremental_hi,6.862269664446377
+attributed_orders,70.0
+treated_orders_per_user,0.017693315858453473
+control_orders_per_user,0.019534354032014752
+incremental_share_of_attributed,-0.29328767206880774
+incremental_share_lo,-0.6846077679154209
+incremental_share_hi,0.0980324237778054
