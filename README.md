@@ -1,5 +1,8 @@
 # Attribution and Incrementality: Google Merchandise Store (GA4)
 
+**[Read the write-up with charts →](https://karthick0111.github.io/attribution-incrementality/)**
+(the same notebook is also viewable on GitHub at [`notebooks/attribution_incrementality.ipynb`](notebooks/attribution_incrementality.ipynb))
+
 **Paid Search gets credit for 70 orders. At most about 7 of them look
 incremental.**
 
@@ -181,7 +184,9 @@ Where models do disagree, it is in the expected direction:
 | `sql/01_sessions.sql` | One row per session: channel, date, device, country, reconciled orders and revenue |
 | `src/attribution.py` | Journey building, seven attribution models, bootstrap intervals |
 | `src/incrementality.py` | Switch-off analysis, matched-user estimate, geo-holdout power simulation |
-| `outputs/incr_*.csv` | Results of the three incrementality analyses |
+| `outputs/incr_*.csv` | Results of the three incrementality analyses, plus the daily series behind the switch-off chart |
+| `notebooks/` | `build_notebook.py` writes the write-up notebook; the executed `.ipynb` renders on GitHub |
+| `docs/index.html` | The notebook exported as a page, served by GitHub Pages |
 | `src/run_queries.py` | BigQuery runner with dry-run estimate and byte cap |
 | `tests/` | Attribution models on hand-built paths; incrementality estimators on synthetic data with known effects; SQL parse checks |
 | `outputs/attribution_credit.csv` | Credit by channel × model × touchpoint rule, with intervals |
@@ -193,4 +198,9 @@ uv run python src/run_queries.py           # ~1.7 GB scanned
 uv run python src/attribution.py --boot 500
 uv run python src/incrementality.py        # ~15 s
 uv run pytest
+
+# Rebuild the published notebook (reads only outputs/*.csv, no BigQuery needed)
+uv run python notebooks/build_notebook.py
+uv run jupyter nbconvert --to notebook --execute --inplace notebooks/attribution_incrementality.ipynb
+uv run jupyter nbconvert --to html --no-input notebooks/attribution_incrementality.ipynb --output-dir docs --output index
 ```

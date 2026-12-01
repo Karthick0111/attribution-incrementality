@@ -201,6 +201,13 @@ def main() -> None:
     paid_attr = paid_attributed_orders(s)
     out = ROOT / "outputs"
 
+    daily_all = s.groupby("session_date").agg(
+        sessions=("orders", "size"), orders=("orders", "sum"),
+        paid_search_sessions=("channel", lambda c: int((c == "Paid Search").sum())),
+        organic_search_sessions=("channel", lambda c: int((c == "Organic Search").sum())),
+    )
+    daily_all.to_csv(out / "incr_A_daily.csv")  # small series for the notebook's charts
+
     a = switch_off(s, paid_attr)
     pd.Series(a).to_csv(out / "incr_A_switch_off.csv", header=["value"])
     print("A. switch-off\n", pd.Series(a).round(3).to_string(), "\n")
